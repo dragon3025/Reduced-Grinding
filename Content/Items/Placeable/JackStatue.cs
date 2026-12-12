@@ -14,6 +14,7 @@ namespace ReducedGrinding.Content.Items.Placeable
             Item.width = 24;
             Item.height = 38;
             Item.createTile = ModContent.TileType<Tiles.JackStatue>();
+            Item.placeStyle = 0;
         }
 
         public override void AddRecipes()

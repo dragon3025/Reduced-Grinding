@@ -51,7 +51,7 @@ namespace ReducedGrinding.Content.Tiles
             {
                 if (!npc.townNPC || npc.homeless)
                 {
-                    return;
+                    continue;
                 }
 
                 npc.position.X = npc.homeTileX * 16;
