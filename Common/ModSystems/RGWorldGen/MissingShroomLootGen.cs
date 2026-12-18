@@ -1,8 +1,8 @@
-using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.IO;
+using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
 namespace ReducedGrinding.Common.ModSystems
@@ -18,39 +18,49 @@ namespace ReducedGrinding.Common.ModSystems
                 List<int> missingMushroomItems = [ItemID.ShroomMinecart, ItemID.MushroomHat];
                 SearchChestsForMissingItems(missingMushroomItems, mushroomChest);
 
-                List<int> mushroomBiomes = [];
-                for (int i = 0; i < GenVars.mushroomBiomesPosition.Length; i++)
-                {
-                    if (GenVars.mushroomBiomesPosition[i].X != 0 && GenVars.mushroomBiomesPosition[i].Y != 0)
-                    {
-                        mushroomBiomes.Add(i);
-                    }
-                }
-
                 while (missingMushroomItems.Count > 0)
                 {
-                    if (!TryToPlaceMushroomChest(mushroomBiomes, missingMushroomItems))
+                    if (!TryToPlaceMushroomChest(missingMushroomItems))
                     {
+#if DEBUG
+                        ModContent.GetInstance<ReducedGrinding>().Logger.Debug($"Couldn't place Mushroom Chest!");
+#endif
                         missingMushroomItems.RemoveAt(0); //Remove even if it failed, to prevent an unlikely infinite loop.
                     }
                 }
             }
 
-            private static bool TryToPlaceMushroomChest(List<int> mushroomBiomes, List<int> missingMushroomItems)
+            private static bool TryToPlaceMushroomChest(List<int> missingMushroomItems)
             {
                 bool placedMissingItem = false;
                 int attempts = 0;
                 while (!placedMissingItem && attempts < Main.maxTilesX)
                 {
                     attempts++;
-
-                    int mushroomBiomeIndex = mushroomBiomes[WorldGen.genRand.Next(mushroomBiomes.Count)];
-                    Point selectedBiomePosition = GenVars.mushroomBiomesPosition[mushroomBiomeIndex];
-
-                    //Biome position is the center of the Mushroom Biome, and the biome is about 200x200 blocks.
-                    int posX = WorldGen.genRand.Next(selectedBiomePosition.X - 100, selectedBiomePosition.X + 100);
-                    int posY = WorldGen.genRand.Next(selectedBiomePosition.Y - 100, selectedBiomePosition.Y + 100);
-
+                    int posX = -1;
+                    int posY = -1;
+                    {
+                        int shroomGrassFindingAttempts = 0;
+                        int mushroomTileX = -1;
+                        int mushroomTileY = -1;
+                        while (shroomGrassFindingAttempts < Main.maxTilesY)
+                        {
+                            mushroomTileX = WorldGen.genRand.Next(0, Main.maxTilesX + 1);
+                            mushroomTileY = WorldGen.genRand.Next(0, Main.maxTilesY + 1);
+                            Tile tileSafely = Framing.GetTileSafely(mushroomTileX, mushroomTileY);
+                            if (tileSafely.HasTile && tileSafely.TileType == TileID.MushroomGrass)
+                            {
+                                posX = mushroomTileX;
+                                posY = --mushroomTileY;
+                                break;
+                            }
+                            shroomGrassFindingAttempts++;
+                        }
+                        if (shroomGrassFindingAttempts == Main.maxTilesY)
+                        {
+                            continue;
+                        }
+                    }
                     for (int tileCheckX = posX - 1; tileCheckX < posX + 3; tileCheckX++)
                     {
                         for (int tileCheckY = posY - 1; tileCheckY < posY + 3; tileCheckY++)
@@ -66,18 +76,17 @@ namespace ReducedGrinding.Common.ModSystems
                             }
                         }
                     }
-
                     if (!WorldGen.AddBuriedChest(posX + 1, posY + 2, Style: 32))
                     {
                         continue;
                     }
                     int chestIndex = -1;
-                    while (chestIndex < 0 && posY < Main.maxTilesY)
+                    for (; posY < Main.maxTilesY; posY++)
                     {
                         chestIndex = Chest.FindChest(posX, posY);
-                        if (chestIndex == -1)
+                        if (chestIndex != -1)
                         {
-                            posY++;
+                            break;
                         }
                     }
                     if (posY == Main.maxTilesY)
@@ -114,6 +123,10 @@ namespace ReducedGrinding.Common.ModSystems
                         Main.tile[posX + 1, posY + 1].ClearTile();
                         continue;
                     }
+
+#if DEBUG
+                    ModContent.GetInstance<ReducedGrinding>().Logger.Debug($"Mushroom Chest placed at {posX}, {posY}");
+#endif
                 }
                 return placedMissingItem;
             }
