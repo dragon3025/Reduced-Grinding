@@ -37,7 +37,7 @@ namespace ReducedGrinding.Common.ModSystems
                 int LivingTreesIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Living Trees"));
                 if (LivingTreesIndex != -1)
                 {
-                    tasks.Insert(LivingTreesIndex + 1, new MissingTreeLootGen("Adding missing tree loot", 10f));
+                    tasks.Insert(LivingTreesIndex + 1, new MissingTreeLootGen("RG Missing tree loot", 10f));
                 }
             }
 
@@ -46,7 +46,7 @@ namespace ReducedGrinding.Common.ModSystems
                 int BuriedChestsIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Buried Chests"));
                 if (BuriedChestsIndex != -1)
                 {
-                    tasks.Insert(BuriedChestsIndex + 1, new MissingShroomLootGen("Adding missing shroom loot", 10f));
+                    tasks.Insert(BuriedChestsIndex + 1, new MissingShroomLootGen("RG Missing shroom loot", 10f));
                 }
             }
 
@@ -55,7 +55,7 @@ namespace ReducedGrinding.Common.ModSystems
                 int FinalCleanupIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Pyramids"));
                 if (FinalCleanupIndex != -1)
                 {
-                    tasks.Insert(FinalCleanupIndex + 1, new MissingPyramidLoot("Adding missing Pyramid loot", 10f));
+                    tasks.Insert(FinalCleanupIndex + 1, new MissingPyramidLoot("RG Missing Pyramid loot", 10f));
                 }
             }
 
@@ -64,7 +64,7 @@ namespace ReducedGrinding.Common.ModSystems
                 int FinalCleanupIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Final Cleanup"));
                 if (FinalCleanupIndex != -1)
                 {
-                    tasks.Insert(FinalCleanupIndex + 1, new TerragrimGen("Placing Terragrims", 10f));
+                    tasks.Insert(FinalCleanupIndex + 1, new TerragrimGen("RG Placing Terragrims", 10f));
                 }
             }
 
@@ -73,7 +73,7 @@ namespace ReducedGrinding.Common.ModSystems
                 int PotsIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Pots"));
                 if (PotsIndex != -1)
                 {
-                    tasks.Insert(PotsIndex + 1, new TombstonesGen("Adding Tombstones", 10f));
+                    tasks.Insert(PotsIndex + 1, new TombstonesGen("RG Adding Tombstones", 10f));
                 }
             }
 
@@ -83,7 +83,7 @@ namespace ReducedGrinding.Common.ModSystems
                 int DungeonIndex = tasks.FindIndex(genpass => genpass.Name.Equals("Dungeon"));
                 if (DungeonIndex != -1)
                 {
-                    tasks.Insert(DungeonIndex + 1, new OtherEvilChestGen("Placing the other Evil Chest", 1f));
+                    tasks.Insert(DungeonIndex + 1, new OtherEvilChestGen("RG Other Evil Chest", 1f));
                 }
             }
         }
