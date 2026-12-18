@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.6.33723.286
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12514.329 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ReducedGrinding", "ReducedGrinding.csproj", "{7B1FC60F-30DC-4B1F-AEE7-90D9CBB7F8CA}"
 EndProject
@@ -25,7 +25,6 @@ Global
 		{B71506B5-BEF2-4DC5-8C47-65E6B6E7333D}.Release|Any CPU.Build.0 = Release|Any CPU
 		{E5A011A8-60B9-4016-AFCE-85F3A80E6F9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{E5A011A8-60B9-4016-AFCE-85F3A80E6F9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E5A011A8-60B9-4016-AFCE-85F3A80E6F9C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
