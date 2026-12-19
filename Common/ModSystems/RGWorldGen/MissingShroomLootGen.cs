@@ -32,36 +32,22 @@ namespace ReducedGrinding.Common.ModSystems
 
             private static bool TryToPlaceMushroomChest(List<int> missingMushroomItems)
             {
-                bool placedItem = false;
-                bool foundPositionForChest = false;
-                int attempts = 0;
                 int chestIndex = -1;
                 int posX = -1;
                 int posY = -1;
 
-                while (!foundPositionForChest && attempts < Main.maxTilesX)
+                for (int attempts = 0; attempts < (Main.maxTilesX * Main.maxTilesY); attempts++)
                 {
-                    attempts++;
-                    int shroomGrassFindingAttempts = 0;
-                    int mushroomTileX = -1;
-                    int mushroomTileY = -1;
-                    while (shroomGrassFindingAttempts < Main.maxTilesY)
-                    {
-                        mushroomTileX = WorldGen.genRand.Next(1, Main.maxTilesX + 1);
-                        mushroomTileY = WorldGen.genRand.Next(2, Main.maxTilesY + 1);
-                        Tile tileSafely = Framing.GetTileSafely(mushroomTileX, mushroomTileY);
-                        if (tileSafely.HasTile && tileSafely.TileType == TileID.MushroomGrass)
-                        {
-                            posX = mushroomTileX - 1;
-                            posY = mushroomTileY - 2;
-                            break;
-                        }
-                        shroomGrassFindingAttempts++;
-                    }
-                    if (shroomGrassFindingAttempts == Main.maxTilesY)
+                    posX = WorldGen.genRand.Next(1, Main.maxTilesX + 1);
+                    posY = WorldGen.genRand.Next(2, Main.maxTilesY + 1);
+                    Tile tileSafely = Framing.GetTileSafely(posX, posY);
+                    if (!tileSafely.HasTile || tileSafely.TileType != TileID.MushroomGrass)
                     {
                         continue;
                     }
+
+                    posX -= 1;
+                    posY -= 2;
                     if (!WorldGen.AddBuriedChest(posX + 1, posY + 1, Style: 32))
                     {
                         continue;
@@ -71,31 +57,20 @@ namespace ReducedGrinding.Common.ModSystems
                         chestIndex = Chest.FindChest(posX, posY);
                         if (chestIndex != -1)
                         {
-                            break;
+                            goto foundValidSpot;
                         }
                     }
-                    if (posY == Main.maxTilesY)
-                    {
-                        continue; //Possible if every tile in invalid all the way to the bottom edge of the world.
-                    }
-
-                    foundPositionForChest = true;
-                    break;
                 }
 
-                if (!foundPositionForChest)
-                {
-                    return placedItem;
-                }
-
+                return false;
+                foundValidSpot:
 #if DEBUG
                 ModContent.GetInstance<ReducedGrinding>().Logger.Debug($"Valid chest position found at {posX}, {posY}");
 #endif
-                attempts = 0;
-                while (!placedItem && attempts < 10000)
+                for (int attempts = 0; attempts < 10000; attempts++)
                 {
-                    attempts++;
                     Chest chest = Main.chest[chestIndex];
+                    bool placedItem = false;
 
                     //In special world types, it's possible for a chest to generate with more than 1 missing item.
                     List<int> missingMushroomItemsCopy = [.. missingMushroomItems];
@@ -129,8 +104,9 @@ namespace ReducedGrinding.Common.ModSystems
 #if DEBUG
                     ModContent.GetInstance<ReducedGrinding>().Logger.Debug($"Mushroom Chest placed at {posX}, {posY}");
 #endif
+                    return true;
                 }
-                return placedItem;
+                return false;
             }
         }
     }
